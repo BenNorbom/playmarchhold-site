@@ -1,0 +1,48 @@
+{
+  "marchhold": {
+    "title": "MarchHold",
+    "onlineTitle": "Online 1v1",
+    "headline": "Two commanders.",
+    "headlineEnd": "One valley.",
+    "lead": "Build your settlement and lead your army from the field.",
+    "navDownload": "Download",
+    "download": "Download for Windows",
+    "downloadTitle": "Download MarchHold",
+    "version": "1.1.16",
+    "requirements": "Windows 10 or 11, 64-bit · Vulkan-capable graphics",
+    "size": "1.37 GB",
+    "installer": "https://github.com/BenNorbom/MarchHold-releases/releases/download/v1.1.16/MarchHold-Setup-1.1.16.exe",
+    "notes": "https://github.com/BenNorbom/MarchHold-releases/releases/tag/v1.1.16",
+    "releaseNotes": "Release notes",
+    "heroCaption": "1v1 gameplay",
+    "gameplayTitle": "Gameplay",
+    "gameplay": {
+      "battle": {
+        "title": "Fight from the front",
+        "text": "Rally archers, infantry, and cavalry from the field. Give orders between volleys and fight alongside your troops."
+      },
+      "build": {
+        "title": "Develop your economy",
+        "text": "Start from a campfire. Put villagers to work and raise defenses while your rival builds across the valley."
+      },
+      "orders": {
+        "title": "Give orders in first person",
+        "text": "Press Enter and type an order like “gather wood”."
+      }
+    },
+    "playTitle": "How to play online",
+    "ranked": {
+      "title": "Ranked 1v1",
+      "open": "Open Online from the main menu.",
+      "find": "Select Play below Your Rank.",
+      "ladder": "Check your progress in Rank & Ladder."
+    },
+    "privateRoom": {
+      "title": "Play a friend",
+      "create": "Open Online, select Private Room, then choose Create Room.",
+      "join": "Share the room code. Your friend enters it and selects Join Room.",
+      "start": "Select Start Match once they join."
+    },
+    "portfolioLink": "By Benjamin Norbom"
+  }
+}
