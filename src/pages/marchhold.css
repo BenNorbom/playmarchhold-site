@@ -160,7 +160,7 @@
 }
 
 .mh-hero-media {
-  width: min(100%, 1920px);
+  width: min(calc(100% - var(--mh-gutter) * 2), 1280px);
   margin-inline: auto;
 }
 
@@ -179,22 +179,11 @@
   background: var(--mh-panel);
 }
 
-.mh-clip--hero {
-  aspect-ratio: 2.65;
-  border-inline: 0;
-  border-radius: 0;
-}
-
 .mh-clip video {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: contain;
-}
-
-.mh-clip--hero video {
-  object-fit: cover;
-  object-position: center 30%;
 }
 
 .mh-clip__toggle,
@@ -221,6 +210,8 @@
 }
 
 .mh-clip__status {
+  right: auto;
+  left: clamp(8px, 2vw, 25px);
   padding: .45em .75em;
   font-size: .85rem;
 }
@@ -301,7 +292,7 @@
 .mh-online-banner {
   display: grid;
   isolation: isolate;
-  width: min(100%, 1920px);
+  width: min(calc(100% - var(--mh-gutter) * 2), 1280px);
   min-height: clamp(190px, 26vw, 390px);
   margin-inline: auto;
   align-items: end;
@@ -458,12 +449,6 @@
 
   .mh-hero-media figcaption {
     width: 100%;
-  }
-
-  .mh-clip--hero {
-    aspect-ratio: 16 / 9;
-    border-inline: 1px solid var(--mh-rule);
-    border-radius: 6px;
   }
 
   .mh-feature:not(.mh-feature--reverse) .mh-clip {

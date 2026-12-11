@@ -14,20 +14,20 @@
     "installer": "https://github.com/BenNorbom/MarchHold-releases/releases/download/v1.3.2/MarchHold-Setup-1.3.2.exe",
     "notes": "https://github.com/BenNorbom/MarchHold-releases/releases/tag/v1.3.2",
     "releaseNotes": "Release notes",
-    "heroCaption": "1v1 gameplay",
+    "heroCaption": "Stone Age · Raid at the quarry",
     "gameplayTitle": "Gameplay",
     "gameplay": {
-      "battle": {
-        "title": "Fight from the front",
-        "text": "Rally archers, infantry, and cavalry from the field. Give orders between volleys and fight alongside your troops."
+      "bronze": {
+        "title": "Bronze Age · Cavalry against pikes",
+        "text": "Bronze lancers charge a pike line. Shielded swordsmen and longbow archers join the fight as cavalry moves around the flank."
       },
-      "build": {
-        "title": "Develop your economy",
-        "text": "Start from a campfire. Put villagers to work and raise defenses while your rival builds across the valley."
+      "iron": {
+        "title": "Iron Age · Hold the pass",
+        "text": "Armored crossbowmen fire from a stone tower while swordsmen and pikemen hold the approach against mounted lancers."
       },
-      "orders": {
-        "title": "Give orders in first person",
-        "text": "Press Enter and type an order like “gather wood”."
+      "gunpowder": {
+        "title": "Gunpowder · Breach the hold",
+        "text": "Cannon crews bombard a gated wall that seals the ramp from cliff to cliff. Infantry and crossbowmen fight through the breach."
       }
     },
     "playTitle": "How to play online",
