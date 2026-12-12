@@ -295,7 +295,7 @@
   width: min(calc(100% - var(--mh-gutter) * 2), 1280px);
   min-height: clamp(190px, 26vw, 390px);
   margin-inline: auto;
-  align-items: end;
+  align-items: start;
   position: relative;
   overflow: hidden;
   background: var(--mh-panel);
@@ -312,16 +312,19 @@
 
 .mh-online-banner img {
   object-fit: cover;
-  object-position: 50% 57%;
+  object-position: 50% 60%;
 }
 
 .mh-online-banner::after {
   content: '';
-  background: linear-gradient(0deg, #0d1014 0%, #0d1014b5 32%, #0d101415 84%);
+  background: linear-gradient(200deg, #0d1014c0 0%, #0d101466 30%, #0d101400 55%);
 }
 
 .mh-online-banner h2 {
-  padding-block: 1.4rem;
+  padding-block: 1.2rem;
+  text-align: right;
+  font-size: clamp(1.5rem, 3.2vw, 2.6rem);
+  text-shadow: 0 2px 12px #0d1014;
 }
 
 .mh-online-grid {
