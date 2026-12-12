@@ -13,10 +13,10 @@ function icon(path: string): string {
   return `<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">${path}</svg>`
 }
 
-function clip(file: string, label: string, hero = false): string {
+function clip(file: string, label: string): string {
   return `<div class="mh-clip">
     <video playsinline preload="none" poster="${MEDIA}${file}.webp"
-      data-clip="${file}"${hero ? ' data-hero' : ''} aria-label="${esc(label)}"></video>
+      data-clip="${file}" aria-label="${esc(label)}"></video>
     <button class="mh-clip__toggle" type="button" aria-label="Play ${esc(label)}">${icon(playIcon)}</button>
     <span class="mh-clip__status" role="status" hidden></span>
   </div>`
@@ -71,7 +71,7 @@ export function mountMarchHold(section: HTMLElement): void {
           </div>
         </div>
         <figure class="mh-hero-media">
-          ${clip('stone-raid-at-the-bronze-mine', game.heroCaption, true)}
+          ${clip('stone-raid-at-the-bronze-mine', game.heroCaption)}
           <figcaption class="mh-wrap">${copy('heroCaption', game.heroCaption)}</figcaption>
         </figure>
       </section>
@@ -203,14 +203,16 @@ function mountAccountLink(section: HTMLElement): void {
   })
 }
 
+// Every clip plays muted while at least half of it is on screen and pauses once scrolled away.
+// A clip the visitor pauses or unmutes is theirs from then on; only one clip plays at a time
+// with sound. Reduced motion turns automatic play off.
 function mountClips(section: HTMLElement): void {
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
   const mobile = window.matchMedia('(max-width: 767px)')
   const videos = Array.from(section.querySelectorAll<HTMLVideoElement>('video[data-clip]'))
-  const hero = section.querySelector<HTMLVideoElement>('video[data-hero]')
-  let automatic = true
-  let visible = false
-  let pagePause = false
+  const visible = new Set<HTMLVideoElement>()
+  const manual = new Set<HTMLVideoElement>()
+  const pagePaused = new Set<HTMLVideoElement>()
 
   function start(video: HTMLVideoElement, muted: boolean): Promise<void> {
     if (!video.hasAttribute('src') || video.error) {
@@ -220,7 +222,32 @@ function mountClips(section: HTMLElement): void {
     return video.play()
   }
 
+  function pauseForPage(video: HTMLVideoElement): void {
+    if (video.paused) return
+    pagePaused.add(video)
+    video.pause()
+  }
+
+  function update(video: HTMLVideoElement): void {
+    if (manual.has(video)) {
+      if (!visible.has(video)) pauseForPage(video)
+      return
+    }
+    if (!visible.has(video) || document.hidden || reducedMotion.matches) {
+      pauseForPage(video)
+      return
+    }
+    if (video.paused) {
+      void start(video, true).catch((error: DOMException) => {
+        if (error.name !== 'AbortError') manual.add(video)
+      })
+    }
+  }
+
+  const updateAll = () => { for (const video of videos) update(video) }
+
   for (const video of videos) {
+    video.loop = true
     const button = video.parentElement!.querySelector<HTMLButtonElement>('button')!
     const status = video.parentElement!.querySelector<HTMLElement>('[role="status"]')!
     const unavailable = () => {
@@ -231,7 +258,7 @@ function mountClips(section: HTMLElement): void {
     }
 
     button.addEventListener('click', () => {
-      if (video === hero) automatic = false
+      manual.add(video)
       status.hidden = true
       void start(video, false).then(() => video.focus()).catch((error: DOMException) => {
         if (error.name !== 'AbortError') unavailable()
@@ -242,49 +269,28 @@ function mountClips(section: HTMLElement): void {
       button.hidden = true
       status.hidden = true
     })
-    video.addEventListener('play', () => {
+    video.addEventListener('pause', () => {
+      if (!pagePaused.delete(video)) manual.add(video)
+    })
+    video.addEventListener('volumechange', () => {
+      if (video.muted) return
+      manual.add(video)
       for (const other of videos) {
-        if (other === video) continue
-        if (other === hero) automatic = false
-        other.pause()
+        if (other !== video && !other.muted) other.muted = true
       }
     })
     video.addEventListener('error', unavailable)
   }
 
-  if (!hero) return
-  const heroVideo = hero
-  hero.addEventListener('pause', () => {
-    if (!pagePause) automatic = false
-    pagePause = false
-  })
-  hero.addEventListener('ended', () => { automatic = false })
-  hero.addEventListener('volumechange', () => {
-    if (!hero.muted) automatic = false
-  })
-
-  function updateHero(): void {
-    if (!automatic) return
-    if (!visible || document.hidden || reducedMotion.matches) {
-      if (!heroVideo.paused) {
-        pagePause = true
-        heroVideo.pause()
-      }
-      return
+  const observer = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      const video = entry.target as HTMLVideoElement
+      if (entry.isIntersecting) visible.add(video)
+      else visible.delete(video)
+      update(video)
     }
-
-    if (heroVideo.paused) {
-      void start(heroVideo, true).catch((error: DOMException) => {
-        if (error.name !== 'AbortError') automatic = false
-      })
-    }
-  }
-
-  const observer = new IntersectionObserver(([entry]) => {
-    visible = entry.isIntersecting
-    updateHero()
-  })
-  observer.observe(hero)
-  reducedMotion.addEventListener('change', updateHero)
-  document.addEventListener('visibilitychange', updateHero)
+  }, { threshold: 0.5 })
+  for (const video of videos) observer.observe(video)
+  reducedMotion.addEventListener('change', updateAll)
+  document.addEventListener('visibilitychange', updateAll)
 }
