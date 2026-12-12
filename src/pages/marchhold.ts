@@ -86,7 +86,7 @@ export function mountMarchHold(section: HTMLElement): void {
 
       <section id="marchhold-online" aria-labelledby="marchhold-online-title">
         <div class="mh-online-banner">
-          ${image('battle-line', '', 1600, 900)}
+          ${image('battle-line', '', 1600, 560)}
           <div class="mh-wrap"><h2 id="marchhold-online-title">${howToPlay}</h2></div>
         </div>
         <div class="mh-online-grid mh-wrap">
