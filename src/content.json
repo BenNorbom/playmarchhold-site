@@ -28,6 +28,10 @@
       "gunpowder": {
         "title": "Gunpowder · Breach the hold",
         "text": "Cannon crews bombard a gated wall that seals the ramp from cliff to cliff. Infantry and crossbowmen fight through the breach."
+      },
+      "muster": {
+        "title": "From campfire to muster",
+        "text": "Type plain orders to send woodcutters to the trees and builders to raise a stockpile, then arm the village with spears and bows."
       }
     },
     "playTitle": "How to play online",
