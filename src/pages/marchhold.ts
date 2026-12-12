@@ -84,11 +84,7 @@ export function mountMarchHold(section: HTMLElement): void {
         ${feature('muster', 'from-campfire-to-muster', true)}
       </section>
 
-      <section id="marchhold-online" aria-labelledby="marchhold-online-title">
-        <div class="mh-online-banner">
-          ${image('battle-line', '', 1600, 345)}
-          <div class="mh-wrap"><h2 id="marchhold-online-title">${howToPlay}</h2></div>
-        </div>
+      <section id="marchhold-online" aria-label="${esc(game.playTitle)}">
         <div class="mh-online-grid mh-wrap">
           <article class="mh-online-card">
             ${image('ranked-menu', 'The MarchHold Ranked menu with Play below Your Rank', 1280, 720)}
