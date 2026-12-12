@@ -71,7 +71,7 @@ export function mountMarchHold(section: HTMLElement): void {
           </div>
         </div>
         <figure class="mh-hero-media">
-          ${clip('stone-raid-at-the-quarry', game.heroCaption, true)}
+          ${clip('stone-raid-at-the-bronze-mine', game.heroCaption, true)}
           <figcaption class="mh-wrap">${copy('heroCaption', game.heroCaption)}</figcaption>
         </figure>
       </section>
