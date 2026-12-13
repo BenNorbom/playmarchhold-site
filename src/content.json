@@ -19,19 +19,19 @@
     "gameplay": {
       "bronze": {
         "title": "Bronze Age · Cavalry against pikes",
-        "text": "Bronze lancers charge a pike line. Shielded swordsmen and longbow archers join the fight as cavalry moves around the flank."
+        "text": "On your word, General Elric leads bronze lancers against a pike line, while shielded swordsmen and longbow archers close in around the flank."
       },
       "iron": {
         "title": "Iron Age · Hold the pass",
-        "text": "Armored crossbowmen fire from a stone tower while swordsmen and pikemen hold the approach against mounted lancers."
+        "text": "Told to defend the mark, a general holds the approach with swordsmen and pikemen, while armored crossbowmen fire from a stone tower at mounted lancers."
       },
       "gunpowder": {
         "title": "Gunpowder · Breach the hold",
-        "text": "Cannon crews bombard a gated wall that seals the ramp from cliff to cliff. Infantry and crossbowmen fight through the breach."
+        "text": "Cannons batter the gated wall that seals the ramp from cliff to cliff. When the gate falls, a general leads infantry and crossbowmen through the breach."
       },
       "muster": {
         "title": "From campfire to muster",
-        "text": "Type plain orders to send woodcutters to the trees and builders to raise a stockpile, then arm the village with spears and bows."
+        "text": "Hand villagers to your generals and tell them what to do: the home general raises a stockpile, and an army general musters spearmen and marches them out."
       }
     },
     "playTitle": "How to play online",
