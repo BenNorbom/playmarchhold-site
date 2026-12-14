@@ -35,7 +35,7 @@ export function mountMarchHold(section: HTMLElement): void {
   const howToPlay = copy('playTitle', game.playTitle)
   const gameplay = copy('gameplayTitle', game.gameplayTitle)
   const title = copy('title', game.title)
-  const download = `<a class="mh-button" href="${esc(game.installer)}">${copy('download', game.download)}</a>`
+  const download = `<a class="mh-button" href="#marchhold-download">${copy('download', game.download)}</a>`
 
   const feature = (key: keyof typeof game.gameplay, file: string, reverse = false): string => {
     const { title, text } = game.gameplay[key]
@@ -104,9 +104,10 @@ export function mountMarchHold(section: HTMLElement): void {
         <div class="mh-download">
           <div>
             <h2 id="marchhold-download-title">${copy('downloadTitle', game.downloadTitle)}</h2>
-            <p>v${copy('version', game.version)} · ${copy('size', game.size)} <span class="mh-download__requirements">${copy('requirements', game.requirements)}</span></p>
+            <p>${copy('betaLead', game.betaLead)}</p>
+            <p>v${copy('version', game.version)} <span class="mh-download__requirements">${copy('requirements', game.requirements)}</span></p>
           </div>
-          <div class="mh-actions">${download}<a class="mh-link" href="${esc(game.notes)}">${copy('releaseNotes', game.releaseNotes)}</a></div>
+          <div class="mh-actions"><p>${copy('betaSoon', game.betaSoon)}</p></div>
         </div>
       </section>
     </main>

@@ -20,8 +20,8 @@ const PENDING_MS = 15 * 60 * 1000
 /** The owner's GitHub key: sessionStorage (this tab) or localStorage ("keep me signed in"). */
 export const ADMIN_TOKEN_KEY = 'mhAdmin.token'
 
-/** Content that is not page text and can't be changed from the editor (download links). */
-const LOCKED_PATHS = new Set(['marchhold.installer', 'marchhold.notes'])
+/** Content that is not page text and can't be changed from the editor. */
+const LOCKED_PATHS = new Set<string>()
 /** Longest text accepted for one field. */
 export const MAX_TEXT = 2000
 
