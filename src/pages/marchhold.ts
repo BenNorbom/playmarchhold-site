@@ -80,7 +80,6 @@ export function mountMarchHold(section: HTMLElement): void {
         ${feature('bronze', 'bronze-cavalry-against-pikes')}
         ${feature('iron', 'iron-hold-the-pass', true)}
         ${feature('gunpowder', 'gunpowder-breach-the-hold')}
-        ${feature('muster', 'from-campfire-to-muster', true)}
       </section>
 
       <section id="marchhold-online" aria-label="${esc(game.playTitle)}">
