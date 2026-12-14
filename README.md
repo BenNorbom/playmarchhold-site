@@ -5,21 +5,26 @@ every push to `main`. All page text is in `src/content.json`; the page is `src/p
 
 ## Editing the site's text in the browser
 
-1. **Make a GitHub key (once):** <https://github.com/settings/personal-access-tokens/new>, a fine-grained
-   token with *Only select repositories* → `BenNorbom/playmarchhold-site` and *Repository permissions →
-   Contents: Read and write* (nothing else). Keep it in your password manager.
-2. **Sign in:** open **https://playmarchhold.com/admin/**, paste the key, optionally tick *Remember on this
-   computer*, and click **Load the site text**.
-3. **Edit:** change any field. Fields marked *Set by each release* (version, size, download links) are
-   overwritten by the next release.
-4. **Publish:** click **Publish changes**. That commits `src/content.json` to `main`, and the site
-   republishes in about two minutes (there's a link to watch the build).
-5. **Sign out** removes the key from that browser.
+It works like the admin on bennorbom.github.io: an **✎ Edit text** button on the page itself.
 
-Only someone holding a GitHub key with write access to this repository can publish: the key stays in your
-browser and goes only to api.github.com, and nothing secret is in the repository or the site. The page
-inserts all text escaped, so anything typed shows as plain text. If a key leaks, delete it at
-<https://github.com/settings/personal-access-tokens>. More detail: [ADMIN.md](./ADMIN.md).
+**Set up (once):** open **https://playmarchhold.com/admin/**. Choose a username and a password (at
+least 12 characters), and paste a GitHub key: a fine-grained personal access token for
+`BenNorbom/playmarchhold-site` only, with Repository permissions → Contents: Read and write (the
+page links to GitHub's form with the name filled in). The key is saved in this repo only encrypted
+under your username and password (`public/admin-lock.json`, AES-256-GCM, PBKDF2-SHA256 600,000
+rounds); the password itself is never saved or sent anywhere.
+
+**Edit:** sign in on `/admin/` with that username and password, open the MarchHold page, click
+**✎ Edit text** in the Admin bar at the bottom, click any outlined text and type (Enter finishes a
+field, Shift+Enter is a new line). Edits are kept in this browser until you click **Publish**, which
+commits `src/content.json`; the site rebuilds in about a minute. **Discard changes** throws away
+what you haven't published. Sign out on `/admin/`.
+
+Visitors never load the editor: it is fetched only in a signed-in browser. `/admin/` is not indexed.
+Download links (`installer`, `notes`) are set by each MarchHold release.
+
+Code: `admin/index.html`, `src/admin/adminPage.ts` (sign-in), `src/admin/auth.ts` (the lock and
+GitHub), `src/admin/editor.ts` (the Admin bar and in-page editing), `src/siteContent.ts` (drafts).
 
 ## Local development
 
