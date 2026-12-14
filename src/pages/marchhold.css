@@ -466,3 +466,60 @@
   color: var(--mh-accent);
   margin: 0;
 }
+
+.mh-beta {
+  flex: 1 1 360px;
+  max-width: 520px;
+}
+
+.mh-beta-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.mh-beta-tabs button,
+.mh-page .mh-beta .mh-link {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  color: var(--mh-muted);
+  cursor: pointer;
+}
+
+.mh-beta-tabs button[aria-selected="true"] {
+  color: inherit;
+  font-weight: 700;
+  border-bottom: 2px solid var(--mh-accent);
+}
+
+.mh-beta-form {
+  display: grid;
+  gap: .8rem;
+}
+
+.mh-beta-field {
+  display: grid;
+  gap: .3rem;
+}
+
+.mh-beta-field span {
+  font-size: .9rem;
+  color: var(--mh-muted);
+}
+
+.mh-beta-field input,
+.mh-beta .mh-account-row input {
+  padding: .6rem .75rem;
+  border-radius: 4px;
+  border: 1px solid var(--mh-rule);
+  background: #0b1118;
+  color: inherit;
+  font: inherit;
+}
+
+.mh-account-status--error {
+  color: #f28b82;
+}

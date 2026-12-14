@@ -1,11 +1,10 @@
 import './marchhold.css'
 import { esc } from '../layout'
 import { SITE_CONTENT } from '../siteContent'
+import { SUPABASE_ANON_KEY, SUPABASE_URL, mountBeta } from './beta'
 
 const MEDIA = '/images/marchhold/'
 const CLIPS = '/videos/marchhold/'
-const SUPABASE_URL = 'https://rbuxmccdkgevfnzlmoue.supabase.co'
-const SUPABASE_ANON_KEY = 'sb_publishable_0axNtFXyYeJrQuyIGJDhfA_fPhkUPUN'
 
 const playIcon = '<path d="M8 5v14l11-7z" fill="currentColor"/>'
 
@@ -107,7 +106,7 @@ export function mountMarchHold(section: HTMLElement): void {
             <p>${copy('betaLead', game.betaLead)}</p>
             <p>v${copy('version', game.version)} <span class="mh-download__requirements">${copy('requirements', game.requirements)}</span></p>
           </div>
-          <div class="mh-actions"><p>${copy('betaSoon', game.betaSoon)}</p></div>
+          <div class="mh-beta" id="marchhold-beta"></div>
         </div>
       </section>
     </main>
@@ -121,18 +120,24 @@ export function mountMarchHold(section: HTMLElement): void {
     </footer>`
 
   mountClips(section)
-  mountAccountLink(section)
+  const beta = section.querySelector<HTMLElement>('#marchhold-beta')!
+  if (!mountAccountLink(section, beta)) mountBeta(beta)
 }
 
-function mountAccountLink(section: HTMLElement): void {
-  if (!location.hash || location.hash.length < 2) return
+/**
+ * Handles a Supabase email link that brought the visitor here (the token is in the URL hash):
+ * a password reset shows its form; a confirmed sign-up goes on to the beta request. True when
+ * the link was one of those.
+ */
+function mountAccountLink(section: HTMLElement, beta: HTMLElement): boolean {
+  if (!location.hash || location.hash.length < 2) return false
   const params = new URLSearchParams(location.hash.slice(1))
   const token = params.get('access_token')
   const err = params.get('error')
   const errCode = params.get('error_code')
   const errDesc = params.get('error_description')
   const linkType = params.get('type')
-  if (!token && !err && !errCode) return
+  if (!token && !err && !errCode) return false
 
   history.replaceState(null, '', location.pathname + location.search)
   const banner = document.createElement('div')
@@ -144,22 +149,26 @@ function mountAccountLink(section: HTMLElement): void {
     const expired = errCode === 'otp_expired'
     banner.innerHTML = `<div class="mh-account-card mh-account-card--error">
       <strong>Account link error</strong>
-      <p>${esc(expired ? 'That email link has expired or was already used. Request a new one inside MarchHold.' : (errDesc ?? 'That email link did not work.'))}</p>
+      <p>${esc(expired ? 'That email link has expired or was already used. Sign in below, or ask for a new one.' : (errDesc ?? 'That email link did not work.'))}</p>
     </div>`
-    return
+    mountBeta(beta)
+    return true
   }
 
   if (linkType !== 'recovery') {
     banner.innerHTML = `<div class="mh-account-card">
       <strong>Email confirmed</strong>
-      <p>Your MarchHold account is verified. Return to MarchHold and sign in with your email and password.</p>
+      <p>Your MarchHold account is verified.</p>
     </div>`
-    return
+    mountBeta(beta, { token, kind: linkType ?? '' })
+    beta.scrollIntoView({ behavior: 'smooth', block: 'center' })
+    return true
   }
+  mountBeta(beta)
 
   banner.innerHTML = `<form class="mh-account-card mh-account-form">
     <strong>Set a new MarchHold password</strong>
-    <p>Choose a new password (at least 8 characters), then sign in inside MarchHold.</p>
+    <p>Choose a new password (at least 8 characters), then sign in below or inside MarchHold.</p>
     <div class="mh-account-row">
       <input type="password" minlength="8" required placeholder="New password (8+ characters)" autocomplete="new-password">
       <button class="mh-button mh-button--small" type="submit">Save password</button>
@@ -192,12 +201,13 @@ function mountAccountLink(section: HTMLElement): void {
       const body = await res.json().catch(() => ({}))
       if (!res.ok) throw new Error(body?.msg || body?.message || 'Could not update password. Request a new reset link.')
       input.value = ''
-      status.textContent = 'Password updated! You can now sign in inside MarchHold.'
+      status.textContent = 'Password updated! You can now sign in below or inside MarchHold.'
     } catch (error) {
       status.textContent = (error as Error).message
       submit.disabled = false
     }
   })
+  return true
 }
 
 // Every clip plays muted while at least half of it is on screen and pauses once scrolled away.
