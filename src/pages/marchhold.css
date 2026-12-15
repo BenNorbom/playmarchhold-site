@@ -57,8 +57,19 @@
 }
 
 .mh-header {
-  position: relative;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--mh-bg);
+  /* Fill the page width behind the header, not just the centred column. */
+  box-shadow: 0 0 0 100vmax var(--mh-bg);
+  clip-path: inset(0 -100vmax);
   border-bottom: 1px solid var(--mh-rule);
+}
+
+/* Section links land below the sticky header instead of under it. */
+.mh-page [id] {
+  scroll-margin-top: 80px;
 }
 
 .mh-header nav {
