@@ -16,6 +16,18 @@ const SESSION_KEY = 'mhBeta.session'
 const APPLY_KEY = 'mhBeta.apply'
 const USERNAME = /^[A-Za-z0-9_ -]{3,16}$/
 
+/** What an approved Mac player needs to know: no Apple developer account signs the app, so macOS
+ *  asks them to allow it themselves, once for each version. */
+const MAC_HELP = `<details class="mh-beta-mac"><summary>How to open it on a Mac</summary>
+  <ol>
+    <li>Open the downloaded zip and drag MarchHold into Applications.</li>
+    <li>Open MarchHold. macOS says it can't check the app: choose Done.</li>
+    <li>Open System Settings, then Privacy &amp; Security. Scroll down to MarchHold and choose Open Anyway, then confirm.</li>
+  </ol>
+  <p>Do this only for the file you downloaded here, once for each version.</p>
+  <p>This is the first Mac version, and we haven't been able to try it on a Mac: please tell us how it runs. It has no spoken orders and doesn't update itself, so come back here for new versions. Online it plays only other Macs with the same kind of chip (Apple or Intel), not PCs.</p>
+</details>`
+
 type Session = { token: string; userId: string; email: string }
 type Status = 'approved' | 'pending' | 'denied' | 'none'
 
@@ -71,6 +83,14 @@ function relay(path: string, token: string, body?: unknown) {
   })
 }
 
+type Download = { url: string; mb: number }
+
+/** One file of the relay's reply, or null when it has none or its link isn't the relay's own. */
+function download(part: any): Download | null {
+  const url = String(part?.url ?? '')
+  return url.startsWith(RELAY + '/v2/download/file?') ? { url, mb: Math.round(Number(part.size) / 1e6) } : null
+}
+
 /** The account behind a token, or null when it has expired. */
 async function sessionFor(token: string): Promise<Session | null> {
   const user = await supabase('/auth/v1/user', { token })
@@ -109,6 +129,7 @@ const field = (name: string, label: string, type = 'text', extra = '') =>
  */
 export function mountBeta(panel: HTMLElement, landing?: { token: string; kind: string }): void {
   let session = readSession()
+  let macReleased = false
 
   function message(text: string, error = false): string {
     return `<p class="mh-account-status${error ? ' mh-account-status--error' : ''}" role="status">${esc(text)}</p>`
@@ -228,7 +249,7 @@ export function mountBeta(panel: HTMLElement, landing?: { token: string; kind: s
     panel.innerHTML = `<div class="mh-beta-form">
       <p>Signed in as <strong>${email}</strong>. <button class="mh-link mh-beta-signout" type="button">Sign out</button></p>
       <p>${esc(text[status] ?? text.none)}</p>
-      ${status === 'approved' ? '<div class="mh-account-row"><button class="mh-button mh-beta-download" type="button">Download for Windows</button></div><p class="mh-download__requirements">Once installed, sign in inside MarchHold and it updates itself.</p>' : ''}
+      ${status === 'approved' ? '<div class="mh-account-row"><button class="mh-button mh-beta-download" type="button">Download for Windows</button></div><p class="mh-download__requirements">Once installed, sign in inside MarchHold and it updates itself.</p><div class="mh-beta-form mh-beta-mac-offer" hidden></div>' : ''}
       ${status === 'none' ? `<form class="mh-account-row">${field('name', 'Your name', 'text', 'maxlength="80" autocomplete="name"')}<button class="mh-button" type="submit">Request access</button></form>` : ''}
       ${note ? message(note, error) : ''}
     </div>`
@@ -238,19 +259,35 @@ export function mountBeta(panel: HTMLElement, landing?: { token: string; kind: s
       const name = ((event.target as HTMLFormElement).elements.namedItem('name') as HTMLInputElement).value.trim()
       void signedIn(session!.token, { name, username: '' })
     })
-    panel.querySelector<HTMLButtonElement>('.mh-beta-download')?.addEventListener('click', async (event) => {
-      const button = event.currentTarget as HTMLButtonElement
-      button.disabled = true
+    panel.querySelector('.mh-beta-download')?.addEventListener('click', (event) =>
+      void start(event.currentTarget as HTMLButtonElement, (body) => body, 'The installer also downloads the 2.7 GB orders model.'))
+    const macOffer = panel.querySelector<HTMLElement>('.mh-beta-mac-offer')
+    if (macOffer) void offerMac(macOffer)
+  }
+
+  /** Asks the relay for fresh links and starts the download `pick` takes from its reply. */
+  async function start(button: HTMLButtonElement, pick: (body: any) => unknown, after: string): Promise<void> {
+    button.disabled = true
+    const latest = await relay('/v2/download/latest', session!.token)
+    button.disabled = false
+    if (latest.status === 401) return signOut('Your sign-in expired. Sign in again.')
+    const file = latest.ok ? download(pick(latest.body)) : null
+    if (!file) return showStatus('approved', errorText(latest.body, 'The download isn\'t available right now.'), true)
+    showStatus('approved', `Downloading MarchHold ${String(latest.body.version)} (${file.mb} MB). ${after}`)
+    location.assign(file.url)
+  }
+
+  /** The Mac button, only when this release has a Mac version (asked once per visit). */
+  async function offerMac(offer: HTMLElement): Promise<void> {
+    if (!macReleased) {
       const latest = await relay('/v2/download/latest', session!.token)
-      button.disabled = false
-      if (latest.status === 401) return signOut('Your sign-in expired. Sign in again.')
-      const url = String(latest.body?.url ?? '')
-      if (!latest.ok || !url.startsWith(RELAY + '/v2/download/file?')) {
-        return showStatus(status, errorText(latest.body, 'The download isn\'t available right now.'), true)
-      }
-      showStatus(status, `Downloading MarchHold ${String(latest.body.version)} (${Math.round(Number(latest.body.size) / 1e6)} MB). The installer also downloads the 2.7 GB orders model.`)
-      location.assign(url)
-    })
+      macReleased = latest.ok && download(latest.body?.mac) !== null
+    }
+    if (!macReleased) return
+    offer.innerHTML = `<div class="mh-account-row"><button class="mh-button" type="button">Download for Mac</button> <span>First version, untested</span></div>${MAC_HELP}`
+    offer.hidden = false
+    offer.querySelector('button')?.addEventListener('click', (event) =>
+      void start(event.currentTarget as HTMLButtonElement, (body) => body?.mac, 'See “How to open it on a Mac” below the button.'))
   }
 
   if (landing) void signedIn(landing.token, remembered())

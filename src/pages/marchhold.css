@@ -511,6 +511,26 @@
   gap: .8rem;
 }
 
+.mh-beta-mac-offer[hidden] {
+  display: none;
+}
+
+.mh-beta-mac summary {
+  min-height: 44px;
+  align-content: center;
+  cursor: pointer;
+}
+
+.mh-beta-mac ol {
+  list-style: decimal;
+  padding-left: 1.4em;
+}
+
+.mh-beta-mac li,
+.mh-beta-mac p {
+  margin-block: .5rem;
+}
+
 .mh-beta-field {
   display: grid;
   gap: .3rem;
