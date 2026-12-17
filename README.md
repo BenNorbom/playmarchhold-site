@@ -23,6 +23,9 @@ what you haven't published. Sign out on `/admin/`.
 Visitors never load the editor: it is fetched only in a signed-in browser. `/admin/` is not indexed.
 Download links (`installer`, `notes`) are set by each MarchHold release.
 
+The closed beta's downloads come from the relay (`src/pages/beta.ts`). The Mac button and its
+opening steps show by themselves when the newest release has a Mac version, and are gone when it has none.
+
 Code: `admin/index.html`, `src/admin/adminPage.ts` (sign-in), `src/admin/auth.ts` (the lock and
 GitHub), `src/admin/editor.ts` (the Admin bar and in-page editing), `src/siteContent.ts` (drafts).
 
