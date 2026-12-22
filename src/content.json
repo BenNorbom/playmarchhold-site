@@ -11,20 +11,28 @@
     "betaLead": "MarchHold is in closed beta. Apply with your name and email; once you're approved, sign in here to download.",
     "version": "1.6.7",
     "requirements": "Windows 10 or 11, 64-bit · Vulkan-capable graphics · First Mac version (untested): macOS 13 on Apple chips, macOS 11 on Intel, or later",
-    "heroCaption": "Stone Age · Raid at the bronze mine",
+    "heroCaption": "Crownfell · Breach the hold",
     "gameplayTitle": "Gameplay",
     "gameplay": {
+      "economy": {
+        "title": "Harrow Vale · A hold grows",
+        "text": "Put villagers to work on wood, stone, bronze and food, lay out farms and a new campfire, then ride up the road to the top of the ramp and look out to the bronze mine."
+      },
+      "stone": {
+        "title": "Stonebreak · Raid at the bronze mine",
+        "text": "General Elric leads spears and clubs against the enemy's bronze mine while archers cover them, and the guards' reserve comes running."
+      },
       "bronze": {
-        "title": "Bronze Age · Cavalry against pikes",
-        "text": "On your word, General Elric leads bronze lancers against a pike line, while shielded swordsmen and longbow archers close in around the flank."
+        "title": "Wheatwold · Cavalry against pikes",
+        "text": "Enemy lancers charge a bronze pike line across open fields, while General Elric leads our own riders against their flank."
       },
       "iron": {
-        "title": "Iron Age · Hold the pass",
-        "text": "Told to defend the mark, a general holds the approach with swordsmen and pikemen, while armored crossbowmen fire from a stone tower at mounted lancers."
+        "title": "Ridgeback · Hold the ramp",
+        "text": "Told to defend the mark, a general holds the ramp with swordsmen and pikemen, while crossbowmen shoot from a stone tower and a second wave comes up."
       },
-      "gunpowder": {
-        "title": "Gunpowder · Breach the hold",
-        "text": "Cannons batter the gated wall that seals the ramp from cliff to cliff. When the gate falls, a general leads infantry and crossbowmen through the breach."
+      "ram": {
+        "title": "Thanesmoor · Rams at the gate",
+        "text": "Two crewed battering rams roll up the ramp under fire and break the gate. Then a general leads bronze infantry and archers through."
       }
     },
     "playTitle": "How to play online",

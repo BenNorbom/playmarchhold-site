@@ -70,16 +70,18 @@ export function mountMarchHold(section: HTMLElement): void {
           </div>
         </div>
         <figure class="mh-hero-media">
-          ${clip('stone-raid-at-the-bronze-mine', game.heroCaption)}
+          ${clip('crownfell-breach-the-hold', game.heroCaption)}
           <figcaption class="mh-wrap">${copy('heroCaption', game.heroCaption)}</figcaption>
         </figure>
       </section>
 
       <section id="marchhold-gameplay" class="mh-wrap mh-showcase" aria-labelledby="marchhold-gameplay-title">
         <h2 class="mh-section-title" id="marchhold-gameplay-title">${gameplay}</h2>
-        ${feature('bronze', 'bronze-cavalry-against-pikes')}
-        ${feature('iron', 'iron-hold-the-pass', true)}
-        ${feature('gunpowder', 'gunpowder-breach-the-hold')}
+        ${feature('economy', 'harrow-vale-a-hold-grows')}
+        ${feature('stone', 'stonebreak-raid-at-the-bronze-mine', true)}
+        ${feature('bronze', 'wheatwold-cavalry-against-pikes')}
+        ${feature('iron', 'ridgeback-hold-the-ramp', true)}
+        ${feature('ram', 'thanesmoor-rams-at-the-gate')}
       </section>
 
       <section id="marchhold-online" aria-label="${esc(game.playTitle)}">
