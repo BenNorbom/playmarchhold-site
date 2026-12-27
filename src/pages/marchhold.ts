@@ -9,7 +9,7 @@ function image(file: string, alt: string, kind: 'hero' | 'fight' | 'menu'): stri
   const menu = kind === 'menu'
   const loading = kind === 'hero' ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"'
   return `<img class="${menu ? 'mh-menu' : 'mh-fight'}" src="${MEDIA}${file}.webp"
-    alt="${esc(alt)}" width="1920" height="${menu ? 1200 : 1080}" ${loading} decoding="async">`
+    alt="${esc(alt)}" width="${menu ? 1920 : 1600}" height="${menu ? 1200 : 900}" ${loading} decoding="async">`
 }
 
 export function mountMarchHold(section: HTMLElement): void {

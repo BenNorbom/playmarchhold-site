@@ -11,20 +11,20 @@
     "betaLead": "MarchHold is in closed beta. Apply with your name and email; once you're approved, sign in here to download.",
     "version": "1.7.10",
     "requirements": "Windows 10 or 11, 64-bit · Vulkan-capable graphics · First Mac version (untested): macOS 13 on Apple chips, macOS 11 on Intel, or later",
-    "heroCaption": "Crownfell · Infantry storm the gate",
+    "heroCaption": "Thanesmoor · Pikes meet beside the battering ram",
     "gameplayTitle": "Gameplay",
     "gameplay": {
       "fight2": {
-        "title": "Cavalry on the flank",
-        "text": "Ride around the enemy line while your infantry holds the field."
+        "title": "Cavalry against pikes",
+        "text": "Wheatwold. Riders charge a line of pikes at the edge of the wood."
       },
       "fight3": {
-        "title": "Ambush in the snow",
-        "text": "Send your shield bearers up the ridge to meet the enemy crossbowmen."
+        "title": "Raid on the mine",
+        "text": "Stonebreak. Spears and clubs fight over the bronze mine."
       },
       "fight4": {
-        "title": "Rams at the gate",
-        "text": "Cover your battering rams with archers as they climb the ramp."
+        "title": "Storm the gate",
+        "text": "Crownfell. The gate is down, and armored infantry fight their way in."
       }
     },
     "modesTitle": "Ways to play",
@@ -43,7 +43,7 @@
       "title": "Ranked 1v1",
       "open": "Open Online from the main menu.",
       "find": "Select Play below Your Rank.",
-      "ladder": "Check your progress in Rank & Ladder."
+      "ladder": "Check your progress under Ladder."
     },
     "portfolioLink": "By Benjamin Norbom"
   }
