@@ -5,11 +5,9 @@ import { SUPABASE_ANON_KEY, SUPABASE_URL, mountBeta } from './beta'
 
 const MEDIA = '/images/marchhold/'
 
-function image(file: string, alt: string, kind: 'hero' | 'fight' | 'menu'): string {
-  const menu = kind === 'menu'
-  const loading = kind === 'hero' ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"'
-  return `<img class="${menu ? 'mh-menu' : 'mh-fight'}" src="${MEDIA}${file}.webp"
-    alt="${esc(alt)}" width="${menu ? 1920 : 1600}" height="${menu ? 1200 : 900}" ${loading} decoding="async">`
+function menu(file: string, alt: string): string {
+  return `<img class="mh-menu" src="${MEDIA}${file}.webp" alt="${esc(alt)}"
+    width="1920" height="1200" loading="lazy" decoding="async">`
 }
 
 export function mountMarchHold(section: HTMLElement): void {
@@ -17,20 +15,9 @@ export function mountMarchHold(section: HTMLElement): void {
   const copy = (key: string, value: string) => `<span data-edit-key="marchhold.${key}">${esc(value)}</span>`
   const online = copy('onlineTitle', game.onlineTitle)
   const howToPlay = copy('playTitle', game.playTitle)
-  const gameplay = copy('gameplayTitle', game.gameplayTitle)
+  const modes = copy('modesTitle', game.modesTitle)
   const title = copy('title', game.title)
   const download = `<a class="mh-button" href="#marchhold-download">${copy('download', game.download)}</a>`
-
-  const feature = (key: keyof typeof game.gameplay, file: string, reverse = false): string => {
-    const { title, text } = game.gameplay[key]
-    return `<article class="mh-feature${reverse ? ' mh-feature--reverse' : ''}">
-      <div class="mh-feature__copy">
-        <h3>${copy(`gameplay.${key}.title`, title)}</h3>
-        <p>${copy(`gameplay.${key}.text`, text)}</p>
-      </div>
-      ${image(file, title, 'fight')}
-    </article>`
-  }
 
   const mode = (key: keyof typeof game.modes): string => {
     const { title, text } = game.modes[key]
@@ -39,7 +26,7 @@ export function mountMarchHold(section: HTMLElement): void {
         <h3>${copy(`modes.${key}.title`, title)}</h3>
         <p>${copy(`modes.${key}.text`, text)}</p>
       </div>
-      ${image(`menu-${key}`, `${game.title} · ${title}`, 'menu')}
+      ${menu(`menu-${key}`, `${game.title} · ${title}`)}
     </article>`
   }
   section.classList.add('mh-page')
@@ -47,7 +34,7 @@ export function mountMarchHold(section: HTMLElement): void {
     <header class="mh-header mh-wrap">
       <a class="mh-wordmark" href="#marchhold-about">${title}</a>
       <nav aria-label="MarchHold">
-        <a href="#marchhold-gameplay">${gameplay}</a>
+        <a href="#marchhold-modes">${modes}</a>
         <a href="#marchhold-online">${howToPlay}</a>
       </nav>
       <a class="mh-button mh-button--small" href="#marchhold-download">${copy('navDownload', game.navDownload)}</a>
@@ -65,21 +52,10 @@ export function mountMarchHold(section: HTMLElement): void {
             <div class="mh-actions">${download}<a class="mh-link" href="#marchhold-online">${howToPlay}</a></div>
           </div>
         </div>
-        <figure class="mh-hero-media">
-          ${image('fight-1', game.heroCaption, 'hero')}
-          <figcaption class="mh-wrap">${copy('heroCaption', game.heroCaption)}</figcaption>
-        </figure>
-      </section>
-
-      <section id="marchhold-gameplay" class="mh-wrap mh-showcase" aria-labelledby="marchhold-gameplay-title">
-        <h2 class="mh-section-title" id="marchhold-gameplay-title">${gameplay}</h2>
-        ${feature('fight2', 'fight-2')}
-        ${feature('fight3', 'fight-3', true)}
-        ${feature('fight4', 'fight-4')}
       </section>
 
       <section id="marchhold-modes" class="mh-wrap mh-showcase" aria-labelledby="marchhold-modes-title">
-        <h2 class="mh-section-title" id="marchhold-modes-title">${copy('modesTitle', game.modesTitle)}</h2>
+        <h2 class="mh-section-title" id="marchhold-modes-title">${modes}</h2>
         ${mode('campaign')}
         ${mode('versus')}
       </section>
@@ -87,7 +63,7 @@ export function mountMarchHold(section: HTMLElement): void {
       <section id="marchhold-online" aria-label="${esc(game.playTitle)}">
         <div class="mh-online-grid mh-wrap">
           <article class="mh-online-card">
-            ${image('menu-online', `${game.playTitle} · ${game.ranked.title}`, 'menu')}
+            ${menu('menu-online', `${game.playTitle} · ${game.ranked.title}`)}
             <div>
               <h3>${copy('ranked.title', game.ranked.title)}</h3>
               <ol>
