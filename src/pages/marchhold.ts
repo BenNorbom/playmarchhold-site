@@ -4,27 +4,12 @@ import { SITE_CONTENT } from '../siteContent'
 import { SUPABASE_ANON_KEY, SUPABASE_URL, mountBeta } from './beta'
 
 const MEDIA = '/images/marchhold/'
-const CLIPS = '/videos/marchhold/'
 
-const playIcon = '<path d="M8 5v14l11-7z" fill="currentColor"/>'
-
-function icon(path: string): string {
-  return `<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">${path}</svg>`
-}
-
-function clip(file: string, label: string): string {
-  return `<div class="mh-clip">
-    <video playsinline preload="none" poster="${MEDIA}${file}.webp"
-      data-clip="${file}" aria-label="${esc(label)}"></video>
-    <button class="mh-clip__toggle" type="button" aria-label="Play ${esc(label)}">${icon(playIcon)}</button>
-    <span class="mh-clip__status" role="status" hidden></span>
-  </div>`
-}
-
-
-function image(file: string, alt: string, width: number, height: number): string {
-  return `<img src="${MEDIA}${file}.webp" alt="${esc(alt)}" width="${width}"
-     height="${height}" loading="lazy" decoding="async">`
+function image(file: string, alt: string, kind: 'hero' | 'fight' | 'menu'): string {
+  const menu = kind === 'menu'
+  const loading = kind === 'hero' ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"'
+  return `<img class="${menu ? 'mh-menu' : 'mh-fight'}" src="${MEDIA}${file}.webp"
+    alt="${esc(alt)}" width="1920" height="${menu ? 1200 : 1080}" ${loading} decoding="async">`
 }
 
 export function mountMarchHold(section: HTMLElement): void {
@@ -43,7 +28,18 @@ export function mountMarchHold(section: HTMLElement): void {
         <h3>${copy(`gameplay.${key}.title`, title)}</h3>
         <p>${copy(`gameplay.${key}.text`, text)}</p>
       </div>
-      ${clip(file, title)}
+      ${image(file, title, 'fight')}
+    </article>`
+  }
+
+  const mode = (key: keyof typeof game.modes): string => {
+    const { title, text } = game.modes[key]
+    return `<article class="mh-mode">
+      <div class="mh-mode__copy">
+        <h3>${copy(`modes.${key}.title`, title)}</h3>
+        <p>${copy(`modes.${key}.text`, text)}</p>
+      </div>
+      ${image(`menu-${key}`, `${game.title} · ${title}`, 'menu')}
     </article>`
   }
   section.classList.add('mh-page')
@@ -70,24 +66,28 @@ export function mountMarchHold(section: HTMLElement): void {
           </div>
         </div>
         <figure class="mh-hero-media">
-          ${clip('crownfell-breach-the-hold', game.heroCaption)}
+          ${image('fight-1', game.heroCaption, 'hero')}
           <figcaption class="mh-wrap">${copy('heroCaption', game.heroCaption)}</figcaption>
         </figure>
       </section>
 
       <section id="marchhold-gameplay" class="mh-wrap mh-showcase" aria-labelledby="marchhold-gameplay-title">
         <h2 class="mh-section-title" id="marchhold-gameplay-title">${gameplay}</h2>
-        ${feature('economy', 'harrow-vale-a-hold-grows')}
-        ${feature('stone', 'stonebreak-raid-at-the-bronze-mine', true)}
-        ${feature('bronze', 'wheatwold-cavalry-against-pikes')}
-        ${feature('iron', 'ridgeback-hold-the-ramp', true)}
-        ${feature('ram', 'thanesmoor-rams-at-the-gate')}
+        ${feature('fight2', 'fight-2')}
+        ${feature('fight3', 'fight-3', true)}
+        ${feature('fight4', 'fight-4')}
+      </section>
+
+      <section id="marchhold-modes" class="mh-wrap mh-showcase" aria-labelledby="marchhold-modes-title">
+        <h2 class="mh-section-title" id="marchhold-modes-title">${copy('modesTitle', game.modesTitle)}</h2>
+        ${mode('campaign')}
+        ${mode('versus')}
       </section>
 
       <section id="marchhold-online" aria-label="${esc(game.playTitle)}">
         <div class="mh-online-grid mh-wrap">
           <article class="mh-online-card">
-            ${image('ranked-menu', 'The MarchHold Ranked menu with Play below Your Rank', 1280, 720)}
+            ${image('menu-online', `${game.playTitle} · ${game.ranked.title}`, 'menu')}
             <div>
               <h3>${copy('ranked.title', game.ranked.title)}</h3>
               <ol>
@@ -120,7 +120,6 @@ export function mountMarchHold(section: HTMLElement): void {
       </div>
     </footer>`
 
-  mountClips(section)
   const beta = section.querySelector<HTMLElement>('#marchhold-beta')!
   if (!mountAccountLink(section, beta)) mountBeta(beta)
 }
@@ -209,96 +208,4 @@ function mountAccountLink(section: HTMLElement, beta: HTMLElement): boolean {
     }
   })
   return true
-}
-
-// Every clip plays muted while at least half of it is on screen and pauses once scrolled away.
-// A clip the visitor pauses or unmutes is theirs from then on; only one clip plays at a time
-// with sound. Reduced motion turns automatic play off.
-function mountClips(section: HTMLElement): void {
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
-  const mobile = window.matchMedia('(max-width: 767px)')
-  const videos = Array.from(section.querySelectorAll<HTMLVideoElement>('video[data-clip]'))
-  const visible = new Set<HTMLVideoElement>()
-  const manual = new Set<HTMLVideoElement>()
-  const pagePaused = new Set<HTMLVideoElement>()
-
-  function start(video: HTMLVideoElement, muted: boolean): Promise<void> {
-    if (!video.hasAttribute('src') || video.error) {
-      video.src = `${CLIPS}${video.dataset.clip}${mobile.matches ? '-mobile' : ''}.mp4`
-    }
-    video.muted = muted
-    return video.play()
-  }
-
-  function pauseForPage(video: HTMLVideoElement): void {
-    if (video.paused) return
-    pagePaused.add(video)
-    video.pause()
-  }
-
-  function update(video: HTMLVideoElement): void {
-    if (manual.has(video)) {
-      if (!visible.has(video)) pauseForPage(video)
-      return
-    }
-    if (!visible.has(video) || document.hidden || reducedMotion.matches) {
-      pauseForPage(video)
-      return
-    }
-    if (video.paused) {
-      void start(video, true).catch((error: DOMException) => {
-        if (error.name !== 'AbortError') manual.add(video)
-      })
-    }
-  }
-
-  const updateAll = () => { for (const video of videos) update(video) }
-
-  for (const video of videos) {
-    video.loop = true
-    const button = video.parentElement!.querySelector<HTMLButtonElement>('button')!
-    const status = video.parentElement!.querySelector<HTMLElement>('[role="status"]')!
-    const unavailable = () => {
-      video.controls = false
-      button.hidden = false
-      status.textContent = 'Video unavailable. Try again.'
-      status.hidden = false
-    }
-
-    button.addEventListener('click', () => {
-      manual.add(video)
-      status.hidden = true
-      void start(video, false).then(() => video.focus()).catch((error: DOMException) => {
-        if (error.name !== 'AbortError') unavailable()
-      })
-    })
-    video.addEventListener('playing', () => {
-      video.controls = true
-      button.hidden = true
-      status.hidden = true
-    })
-    video.addEventListener('pause', () => {
-      if (!pagePaused.delete(video)) manual.add(video)
-    })
-    video.addEventListener('volumechange', () => {
-      if (video.muted) return
-      manual.add(video)
-      for (const other of videos) {
-        if (other !== video && !other.muted) other.muted = true
-      }
-    })
-    video.addEventListener('error', unavailable)
-  }
-
-  const observer = new IntersectionObserver((entries) => {
-    for (const entry of entries) {
-      const video = entry.target as HTMLVideoElement
-      if (entry.isIntersecting) visible.add(video)
-      else visible.delete(video)
-      update(video)
-    }
-  }, { threshold: 0.5 })
-  for (const video of videos) observer.observe(video)
-  reducedMotion.addEventListener('change', updateAll)
-  document.addEventListener('visibilitychange', updateAll)
 }

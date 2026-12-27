@@ -11,28 +11,31 @@
     "betaLead": "MarchHold is in closed beta. Apply with your name and email; once you're approved, sign in here to download.",
     "version": "1.7.10",
     "requirements": "Windows 10 or 11, 64-bit · Vulkan-capable graphics · First Mac version (untested): macOS 13 on Apple chips, macOS 11 on Intel, or later",
-    "heroCaption": "Crownfell · Breach the hold",
+    "heroCaption": "Crownfell · Infantry storm the gate",
     "gameplayTitle": "Gameplay",
     "gameplay": {
-      "economy": {
-        "title": "Harrow Vale · A hold grows",
-        "text": "Put villagers to work on wood, stone, bronze and food, lay out farms and a new campfire, then ride up the road to the top of the ramp and look out to the bronze mine."
+      "fight2": {
+        "title": "Cavalry on the flank",
+        "text": "Ride around the enemy line while your infantry holds the field."
       },
-      "stone": {
-        "title": "Stonebreak · Raid at the bronze mine",
-        "text": "General Elric leads spears and clubs against the enemy's bronze mine while archers cover them, and the guards' reserve comes running."
+      "fight3": {
+        "title": "Ambush in the snow",
+        "text": "Send your shield bearers up the ridge to meet the enemy crossbowmen."
       },
-      "bronze": {
-        "title": "Wheatwold · Cavalry against pikes",
-        "text": "Enemy lancers charge a bronze pike line across open fields, while General Elric leads our own riders against their flank."
+      "fight4": {
+        "title": "Rams at the gate",
+        "text": "Cover your battering rams with archers as they climb the ramp."
+      }
+    },
+    "modesTitle": "Ways to play",
+    "modes": {
+      "campaign": {
+        "title": "Campaign",
+        "text": "Lead the Greeks through the first missions of their campaign."
       },
-      "iron": {
-        "title": "Ridgeback · Hold the ramp",
-        "text": "Told to defend the mark, a general holds the ramp with swordsmen and pikemen, while crossbowmen shoot from a stone tower and a second wave comes up."
-      },
-      "ram": {
-        "title": "Thanesmoor · Rams at the gate",
-        "text": "Two crewed battering rams roll up the ramp under fire and break the gate. Then a general leads bronze infantry and archers through."
+      "versus": {
+        "title": "Versus AI",
+        "text": "Face Rook one on one or bring an ally for a 2v2 battle."
       }
     },
     "playTitle": "How to play online",
@@ -41,12 +44,6 @@
       "open": "Open Online from the main menu.",
       "find": "Select Play below Your Rank.",
       "ladder": "Check your progress in Rank & Ladder."
-    },
-    "privateRoom": {
-      "title": "Play a friend",
-      "create": "Open Online, select Private Room, then choose Create Room.",
-      "join": "Share the room code. Your friend enters it and selects Join Room.",
-      "start": "Select Start Match once they join."
     },
     "portfolioLink": "By Benjamin Norbom"
   }
