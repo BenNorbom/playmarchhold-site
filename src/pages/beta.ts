@@ -25,7 +25,7 @@ const MAC_HELP = `<details class="mh-beta-mac"><summary>How to open it on a Mac<
     <li>Open System Settings, then Privacy &amp; Security. Scroll down to MarchHold and choose Open Anyway, then confirm.</li>
   </ol>
   <p>Do this only for the file you downloaded here, once for each version.</p>
-  <p>This is the first Mac version, and we haven't been able to try it on a Mac: please tell us how it runs. It has no spoken orders and doesn't update itself, so come back here for new versions. Online it plays only other Macs with the same kind of chip (Apple or Intel), not PCs.</p>
+  <p>We've only been able to test the Mac version on virtual Macs, so please tell us how it runs. It updates itself from version 1.7.4 on. Online it plays only other Macs with the same kind of chip (Apple or Intel), not PCs.</p>
 </details>`
 
 type Session = { token: string; userId: string; email: string }
